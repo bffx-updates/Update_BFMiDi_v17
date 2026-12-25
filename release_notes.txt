@@ -1,0 +1,26 @@
+v17.0 — Visual novo, setlist mais fácil e conexão mais firme
+• VISUAL NOVO: o app ganhou acabamento de aço e vidro nos dois temas, e a
+  Tela Estendida, um palco de metal, couro e luz. Nada mudou de lugar. Na
+  abertura o app pergunta o tema, claro ou escuro.
+• ABERTURA NOVA: ao ligar, a tela mostra uma animação com o 17 no centro.
+  O círculo se fecha enquanto os presets carregam, e os anéis dos
+  footswitches acendem junto. Aparecem também o pedal ligado na porta
+  HOST e a rede Wi-Fi. Na primeira pisada ela sai e o preset entra.
+• SETLIST: monte o show numa lista só. Cole a cifra inteira e o app separa
+  as partes e acha o tom. Para escolher o som de uma parte, pise no preset.
+  Dá para pôr notas entre as músicas.
+• CONEXÃO: o app volta sozinho depois de uma queda do Wi-Fi ou do cabo e
+  confere em qual controladora está antes de gravar. O que não chegou é
+  guardado e enviado quando ela volta.
+• DOIS APARELHOS: com dois aparelhos na mesma controladora, um mostra o
+  que o outro mudou.
+• WI-FI: a controladora guarda até 4 redes, e você escolhe quando o Wi-Fi
+  se desliga: 90 segundos, 5 minutos ou nunca.
+• FOOTSWITCHES: um celular com sinal ruim não deixa mais a controladora
+  sem responder ao pé.
+• O QUE SAI AO PISAR: no computador, a tela do preset lista tudo o que a
+  controladora manda ao chamá-lo.
+• TELA MINIMALISTA: aba EXTRAS, com aviso grande ao pisar, valores na
+  barra, BPM e próxima parte do setlist.
+• M-VAVE TANK-G: entra no modo amigável e ganha editor de preset. É a
+  primeira versão deste editor. Precisa do USB HOST 4.16.

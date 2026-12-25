@@ -1,0 +1,146 @@
+{
+  "version": "17.0",
+  "generated": "2026-12-25T18:14:41.031Z",
+  "fw": {
+    "s3": {
+      "version": "17.0",
+      "file": "bin_S3/firmware.bin",
+      "size": 2385168,
+      "sha256": "3f73d6929c3cde48bae75d850e3570ca8c7ff834e21b5a025fd2110ff05ae0bb",
+      "built": "2026-12-25T18:10:59.041Z",
+      "flash": [
+        {
+          "file": "bin_S3/bootloader.bin",
+          "address": 0,
+          "size": 20224,
+          "sha256": "1965966b33c63e1fd98a7c901028301ca1156c63c213bcde64c739f156db127f"
+        },
+        {
+          "file": "bin_S3/partitions.bin",
+          "address": 32768,
+          "size": 3072,
+          "sha256": "121d99567600bfb4e6b0f57f779838a4d77f2357a7ece5fd0288b04f2b9501ab"
+        },
+        {
+          "file": "bin_S3/firmware.bin",
+          "address": 65536,
+          "size": 2385168,
+          "sha256": "3f73d6929c3cde48bae75d850e3570ca8c7ff834e21b5a025fd2110ff05ae0bb"
+        },
+        {
+          "file": "bin_S3/otadata.bin",
+          "address": 7405568,
+          "size": 8192,
+          "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+        },
+        {
+          "file": "bin_S3/littlefs.bin",
+          "address": 7471104,
+          "size": 5242880,
+          "sha256": "144b5bc8172a608556cb7f8a4467e2c76286c6c397ea75f4cc4e7ff12a4e5b76"
+        }
+      ],
+      "notes": "v17.0 — Visual novo, setlist mais fácil e conexão mais firme\n• VISUAL NOVO: o app ganhou acabamento de aço e vidro nos dois temas, e a\n  Tela Estendida, um palco de metal, couro e luz. Nada mudou de lugar. Na\n  abertura o app pergunta o tema, claro ou escuro.\n• ABERTURA NOVA: ao ligar, a tela mostra uma animação com o 17 no centro.\n  O círculo se fecha enquanto os presets carregam, e os anéis dos\n  footswitches acendem junto. Aparecem também o pedal ligado na porta\n  HOST e a rede Wi-Fi. Na primeira pisada ela sai e o preset entra.\n• SETLIST: monte o show numa lista só. Cole a cifra inteira e o app separa\n  as partes e acha o tom. Para escolher o som de uma parte, pise no preset.\n  Dá para pôr notas entre as músicas.\n• CONEXÃO: o app volta sozinho depois de uma queda do Wi-Fi ou do cabo e\n  confere em qual controladora está antes de gravar. O que não chegou é\n  guardado e enviado quando ela volta.\n• DOIS APARELHOS: com dois aparelhos na mesma controladora, um mostra o\n  que o outro mudou.\n• WI-FI: a controladora guarda até 4 redes, e você escolhe quando o Wi-Fi\n  se desliga: 90 segundos, 5 minutos ou nunca.\n• FOOTSWITCHES: um celular com sinal ruim não deixa mais a controladora\n  sem responder ao pé.\n• O QUE SAI AO PISAR: no computador, a tela do preset lista tudo o que a\n  controladora manda ao chamá-lo.\n• TELA MINIMALISTA: aba EXTRAS, com aviso grande ao pisar, valores na\n  barra, BPM e próxima parte do setlist.\n• M-VAVE TANK-G: entra no modo amigável e ganha editor de preset. É a\n  primeira versão deste editor. Precisa do USB HOST 4.16."
+    },
+    "s2": {
+      "version": "17.0",
+      "file": "bin_S2/firmware.bin",
+      "size": 2339008,
+      "sha256": "5fd9ed3ef1b09f5481d95e4cc7abe37c45fe47357beedc81244aeb04e9f3ee14",
+      "built": "2026-12-25T18:10:36.174Z",
+      "flash": [
+        {
+          "file": "bin_S2/bootloader.bin",
+          "address": 4096,
+          "size": 21152,
+          "sha256": "837cd5485ae2b71acfadc4006d97e0bf55003a906aa8845efb1dc40bf84467a2"
+        },
+        {
+          "file": "bin_S2/partitions.bin",
+          "address": 32768,
+          "size": 3072,
+          "sha256": "d9a882d96e959148c5f5132b954ed72d634be081dcac3a59e687f9cc4727d93b"
+        },
+        {
+          "file": "bin_S2/firmware.bin",
+          "address": 65536,
+          "size": 2339008,
+          "sha256": "5fd9ed3ef1b09f5481d95e4cc7abe37c45fe47357beedc81244aeb04e9f3ee14"
+        },
+        {
+          "file": "bin_S2/littlefs.bin",
+          "address": 2621440,
+          "size": 1572864,
+          "sha256": "1d7dee70a430dd3239aa3a619404000ba1cb471b3278bf199dc7f91ed93721cd"
+        }
+      ],
+      "notes": "v17.0 — Visual novo, setlist mais fácil e conexão mais firme\n• VISUAL NOVO: o app ganhou acabamento de aço e vidro nos dois temas, e a\n  Tela Estendida, um palco de metal, couro e luz. Nada mudou de lugar. Na\n  abertura o app pergunta o tema, claro ou escuro.\n• ABERTURA NOVA: ao ligar, a tela mostra uma animação com o 17 no centro.\n  O círculo se fecha enquanto os presets carregam, e os anéis dos\n  footswitches acendem junto. Aparecem também o pedal ligado na porta\n  HOST e a rede Wi-Fi. Na primeira pisada ela sai e o preset entra.\n• SETLIST: monte o show numa lista só. Cole a cifra inteira e o app separa\n  as partes e acha o tom. Para escolher o som de uma parte, pise no preset.\n  Dá para pôr notas entre as músicas.\n• CONEXÃO: o app volta sozinho depois de uma queda do Wi-Fi ou do cabo e\n  confere em qual controladora está antes de gravar. O que não chegou é\n  guardado e enviado quando ela volta.\n• DOIS APARELHOS: com dois aparelhos na mesma controladora, um mostra o\n  que o outro mudou.\n• WI-FI: a controladora guarda até 4 redes, e você escolhe quando o Wi-Fi\n  se desliga: 90 segundos, 5 minutos ou nunca.\n• FOOTSWITCHES: um celular com sinal ruim não deixa mais a controladora\n  sem responder ao pé.\n• O QUE SAI AO PISAR: no computador, a tela do preset lista tudo o que a\n  controladora manda ao chamá-lo.\n• TELA MINIMALISTA: aba EXTRAS, com aviso grande ao pisar, valores na\n  barra, BPM e próxima parte do setlist.\n• M-VAVE TANK-G: entra no modo amigável e ganha editor de preset. É a\n  primeira versão deste editor. Precisa do USB HOST 4.16."
+    }
+  },
+  "webapp": {
+    "version": "17.0",
+    "build": "17.0+93cfd331ba5c",
+    "files": [
+      {
+        "path": "/app.css.gz",
+        "url": "data/app.css.gz",
+        "size": 142759,
+        "sha256": "5e1c6132493f7770c84e48ecfe82e232f4cf618c8b351e61c71d98a8486283c6"
+      },
+      {
+        "path": "/app.js.gz",
+        "url": "data/app.js.gz",
+        "size": 459748,
+        "sha256": "56eb50326a8b40b7f26bb635ac72521a92bf71bce57fda0de4507eb159074fc0"
+      },
+      {
+        "path": "/icons/app-192.png",
+        "url": "data/icons/app-192.png",
+        "size": 19440,
+        "sha256": "6cbb4bbe2f498ee5107de4549925845cb82ce98c0d648b518fbade9a40060642"
+      },
+      {
+        "path": "/icons/app.svg",
+        "url": "data/icons/app.svg",
+        "size": 913,
+        "sha256": "30e927e92ed32ae273c2435c6ae262461960661bda0ce28ca5d33a79ffe2ce5f"
+      },
+      {
+        "path": "/icons/sw-modes/sw-mode-banner.jpg",
+        "url": "data/icons/sw-modes/sw-mode-banner.jpg",
+        "size": 32280,
+        "sha256": "0a9fa9974f6271f139237f9cfcd726475dd68bec67614d4bd5c7a52db2734f24"
+      },
+      {
+        "path": "/icons/sw-sheet.png",
+        "url": "data/icons/sw-sheet.png",
+        "size": 87060,
+        "sha256": "754389f1d549eaf3d375ebba60cd58fdf0bc316179417f2597ee8e5f87ef33ea"
+      },
+      {
+        "path": "/index.html",
+        "url": "data/index.html",
+        "size": 1940,
+        "sha256": "c0871117bb932fb4329833db69dac44177e19103767847c8937f02381f2ff4fa"
+      },
+      {
+        "path": "/manifest.webmanifest",
+        "url": "data/manifest.webmanifest",
+        "size": 824,
+        "sha256": "2798fc6bdf65605ff9fc422a2b03f2b9dfe7c07c709d9ae080af3ac1a70f921c"
+      },
+      {
+        "path": "/sw.js",
+        "url": "data/sw.js",
+        "size": 3554,
+        "sha256": "b320f9e48a2b7d7f5917fcb34655c388025ca573d1444cad9efe6efa249b2b0f"
+      },
+      {
+        "path": "/webapp_version.txt",
+        "url": "data/webapp_version.txt",
+        "size": 17,
+        "sha256": "23d0b9418057e99b16b65015dca057058c28e68cc7a9cbd6852a8ecb529115d5"
+      }
+    ]
+  }
+}
