@@ -383,7 +383,8 @@
 
     /* ─────────── os desenhos: fotos em 3D montadas em camadas ─────────── */
     .cena { position: absolute; inset: 0; container-type: size; background: var(--studio); overflow: hidden; }
-    .cena-q { position: absolute; left: 50%; top: 50%; width: max(100cqw, 100cqh); aspect-ratio: 1; translate: -50% -50%; }
+    /* quadro largo e baixo: nunca corta mais que 16,5% do alto, senão a etiqueta (DEVICE, HOST) sai da foto */
+    .cena-q { --s: max(100cqw, 100cqh); position: absolute; left: 50%; top: max(50cqh - var(--s) / 2, var(--s) * -.165); width: var(--s); aspect-ratio: 1; translate: -50% 0; }
     .cena-i { position: absolute; left: 0; top: 0; width: 100%; display: block; }
     .cena-s, .cena-fenda, .cena-anda { position: absolute; inset: 0; width: 100%; height: 100%; }
     .cena-s { overflow: visible; }
@@ -437,10 +438,12 @@
     }
     @media (max-width: 860px) {
       body { font-size: 17px; }
+      #pillState { display: none; }
+      .brand { white-space: nowrap; }
       .body { grid-template-columns: minmax(0, 1fr); min-height: 0; }
       .body:has(.news) .copy { order: -1; }
       .visual:has(.news) { border-right: 0; border-top: 1px solid var(--line); }
-      .frame:not(:has(> .news)) { aspect-ratio: 5 / 4; max-height: 64dvh; }
+      .frame:not(:has(> .news)) { aspect-ratio: 5 / 4; max-height: max(64dvh, 45vw); }
       .caption { left: 16px; bottom: 16px; }
       .visual:has(.nav) .caption { display: none; }
       .news-pic { flex: none; aspect-ratio: 16 / 10; min-height: 0; }
@@ -453,7 +456,6 @@
       :root { --m: 20px; --r: 16px; }
       .top { min-height: 0; padding-block: 12px 8px; flex-wrap: wrap; gap: 0 20px; }
       .top-right { flex: 1 1 auto; flex-wrap: nowrap; justify-content: space-between; gap: 0 14px; }
-      #pillState { display: none; }
       button.pill, button.pill:hover, button.pill.is-on { padding: 0; border: 0; background: none; color: var(--ink); }
       button.pill.is-on { text-decoration: underline; text-underline-offset: 7px; }
       .wiz, .tools { padding-bottom: 28px; }
