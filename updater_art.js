@@ -1,269 +1,79 @@
-// ════════════════════════════════════════════════════════════════════════
-//  ILUSTRAÇÕES DO ATUALIZADOR (out/2026)
-//  ---------------------------------------------------------------------
-//  Porte em JavaScript puro dos desenhos do editor
-//  (webApp/components/hostupdateart.jsx): CLOSE-UP de UMA porta por vez,
-//  nunca a controladora inteira — cada modelo tem as portas num lado e o
-//  usuário copiaria a posição do desenho. A porta DEVICE é USB-C na BFMiDi 1,
-//  2 e 3 e USB-B na BFMiDi S3 (`deviceC` escolhe); antes de saber o modelo,
-//  o passo 1 ALTERNA os dois conectores no mesmo quadro.
+// ═══════════════════════════════════════════════════════════════════════════
+//  DESENHOS DO ATUALIZADOR: que cabo entra em que porta
 //
-//  As peças são desenhadas em coordenadas "de pedal" (porta em y = PORT_Y)
-//  e ampliadas K vezes em volta da porta. Só preenchimento chapado + CSS
-//  (classes `ar-*`, no index.html); sem <defs>/ids, porque dois desenhos
-//  podem estar montados ao mesmo tempo (a transição entre passos).
+//  Fotos em 3D montadas em camadas (production/passos/*.webp, feitas por
+//  tools/passos_3d/): a porta, a sombra, a ponta de metal e o corpo do plugue
+//  com o fio. A câmera das fotos não tem perspectiva, então o plugue anda em
+//  linha reta com um translate, e um recorte some com a parte da ponta que já
+//  entrou. Só a porta aparece, nunca a controladora (pedido do dono).
 //
-//  MOVIMENTO só em CSS. Sem `prefers-reduced-motion: no-preference` cada
-//  desenho fica parado na pose que explica o passo.
+//  A porta DEVICE é USB-B na BFMiDi S3 e USB-C na BFMiDi 1, 2 e 3 (`deviceC`);
+//  a HOST é USB-C em todas. Antes de saber o modelo, os desenhos que não pedem
+//  nada mostram o lado do computador, que é igual para todos.
 //
-//  TRANSFORM: `transform` de CSS num elemento SVG substitui o atributo
-//  `transform` — por isso o zoom (atributo) fica num <g> de fora e a
-//  animação (CSS) sempre num <g> de dentro, sem atributo próprio.
-// ════════════════════════════════════════════════════════════════════════
+//  `art(kind, { deviceC })` devolve o HTML do quadro. As classes .cena-* vivem no
+//  CSS da página; o movimento só existe sem "reduzir movimento".
+// ═══════════════════════════════════════════════════════════════════════════
 
-const PORT_Y = 64;
-const K = 2.6;
-const CX = 160;
-const CY = 104;
-const ARROW_X = CX + 74;
-const VIEWBOX = '0 0 320 200';
+// Medidas do quadro, em % (saem do camadas.py): p = centro da porta, x e z = 1 mm
+// no plano dela, f = 1 mm para fora, m e c = posição e largura da ponta e do corpo
+// com o plugue encaixado, clip = o recorte da ponta.
+const PORTAS = {"b":{"p":[52.0,46.5],"x":[1.0204,0.2396],"z":[0.0,-1.0958],"f":[-0.6131,0.3987],"m":[44.8312,37.8499,17.1875],"c":[-3.997,39.7249,61.4844],"clip":"polygon(evenodd, -60.00% -60.00%, 160.00% -60.00%, 160.00% 160.00%, -60.00% 160.00%, -60.00% -60.00%, 47.81% 42.63%, 49.46% 41.24%, 73.68% 25.49%, 79.38% 26.83%, 81.03% 28.99%, 81.03% 36.08%, 56.81% 51.83%, 47.81% 49.72%, 47.81% 42.63%, 47.71% 49.71%, 56.29% 51.73%, 56.29% 44.97%, 54.71% 42.92%, 49.29% 41.64%, 47.71% 42.96%, 47.71% 49.71%, 47.81% 42.63%, -60.00% -60.00%)"},"c":{"p":[52.0,46.5],"x":[1.0204,0.2396],"z":[0.0,-1.0958],"f":[-0.6131,0.3987],"m":[45.4562,41.4436,15.0781],"c":[-3.997,42.2249,61.9531],"clip":"polygon(evenodd, -60.00% -60.00%, 160.00% -60.00%, 160.00% 160.00%, -60.00% 160.00%, -60.00% -60.00%, 47.86% 45.26%, 47.88% 45.04%, 47.93% 44.83%, 48.01% 44.64%, 48.12% 44.47%, 48.25% 44.33%, 48.41% 44.22%, 72.63% 28.47%, 72.81% 28.40%, 73.00% 28.36%, 73.21% 28.35%, 73.42% 28.38%, 79.63% 29.84%, 79.84% 29.91%, 80.05% 30.01%, 80.24% 30.14%, 80.42% 30.30%, 80.58% 30.49%, 80.72% 30.69%, 80.83% 30.91%, 80.91% 31.14%, 80.96% 31.37%, 80.97% 31.60%, 80.97% 31.60%, 80.96% 31.82%, 80.91% 32.02%, 80.83% 32.21%, 80.72% 32.38%, 80.58% 32.52%, 80.42% 32.63%, 56.20% 48.38%, 56.02% 48.45%, 55.83% 48.50%, 55.62% 48.50%, 55.41% 48.47%, 49.20% 47.01%, 48.99% 46.94%, 48.79% 46.84%, 48.59% 46.71%, 48.41% 46.55%, 48.25% 46.37%, 48.12% 46.16%, 48.01% 45.94%, 47.93% 45.72%, 47.88% 45.49%, 47.86% 45.26%, 47.86% 45.26%, 54.96% 48.56%, 55.16% 48.59%, 55.35% 48.59%, 55.54% 48.55%, 55.71% 48.48%, 55.86% 48.38%, 55.99% 48.24%, 56.10% 48.08%, 56.17% 47.90%, 56.22% 47.70%, 56.23% 47.49%, 56.23% 47.49%, 56.22% 47.28%, 56.17% 47.06%, 56.10% 46.84%, 55.99% 46.63%, 55.86% 46.44%, 55.71% 46.26%, 55.54% 46.11%, 55.35% 45.98%, 55.16% 45.89%, 54.96% 45.82%, 49.04% 44.44%, 48.84% 44.41%, 48.65% 44.41%, 48.46% 44.45%, 48.29% 44.52%, 48.14% 44.62%, 48.01% 44.76%, 47.90% 44.92%, 47.83% 45.10%, 47.78% 45.30%, 47.77% 45.51%, 47.77% 45.51%, 47.78% 45.72%, 47.83% 45.94%, 47.90% 46.16%, 48.01% 46.37%, 48.14% 46.56%, 48.29% 46.74%, 48.46% 46.89%, 48.65% 47.02%, 48.84% 47.11%, 49.04% 47.18%, 54.96% 48.56%, 47.86% 45.26%, -60.00% -60.00%)"},"a":{"p":[52.0,46.5],"x":[1.0204,0.2396],"z":[0.0,-1.0958],"f":[-0.6131,0.3987],"m":[42.9562,37.6155,22.7344],"c":[-3.997,40.6624,63.6719],"clip":"polygon(evenodd, -60.00% -60.00%, 160.00% -60.00%, 160.00% 160.00%, -60.00% 160.00%, -60.00% -60.00%, 45.88% 42.72%, 45.88% 42.64%, 45.90% 42.57%, 45.93% 42.50%, 45.97% 42.44%, 46.02% 42.39%, 46.08% 42.35%, 70.30% 26.60%, 70.36% 26.57%, 70.43% 26.56%, 70.50% 26.55%, 70.58% 26.57%, 82.47% 29.36%, 82.55% 29.38%, 82.62% 29.42%, 82.69% 29.47%, 82.76% 29.52%, 82.81% 29.59%, 82.86% 29.66%, 82.90% 29.74%, 82.93% 29.82%, 82.95% 29.91%, 82.95% 29.99%, 82.95% 34.13%, 82.95% 34.21%, 82.93% 34.29%, 82.90% 34.35%, 82.86% 34.41%, 82.81% 34.46%, 82.76% 34.50%, 58.54% 50.25%, 58.47% 50.28%, 58.40% 50.30%, 58.33% 50.30%, 58.25% 50.29%, 46.36% 47.49%, 46.28% 47.47%, 46.21% 47.43%, 46.14% 47.39%, 46.08% 47.33%, 46.02% 47.26%, 45.97% 47.19%, 45.93% 47.11%, 45.90% 47.03%, 45.88% 46.94%, 45.88% 46.86%, 45.88% 42.72%, 57.66% 50.30%, 57.74% 50.31%, 57.81% 50.30%, 57.87% 50.29%, 57.93% 50.26%, 57.99% 50.23%, 58.03% 50.18%, 58.07% 50.12%, 58.10% 50.06%, 58.12% 49.99%, 58.12% 49.91%, 58.12% 45.96%, 58.12% 45.89%, 58.10% 45.81%, 58.07% 45.73%, 58.03% 45.65%, 57.99% 45.58%, 57.93% 45.52%, 57.87% 45.47%, 57.81% 45.42%, 57.74% 45.39%, 57.66% 45.36%, 46.34% 42.70%, 46.26% 42.69%, 46.19% 42.70%, 46.13% 42.71%, 46.07% 42.74%, 46.01% 42.77%, 45.97% 42.82%, 45.93% 42.88%, 45.90% 42.94%, 45.88% 43.01%, 45.88% 43.09%, 45.88% 47.04%, 45.88% 47.11%, 45.90% 47.19%, 45.93% 47.27%, 45.97% 47.35%, 46.01% 47.42%, 46.07% 47.48%, 46.13% 47.53%, 46.19% 47.58%, 46.26% 47.61%, 46.34% 47.64%, 57.66% 50.30%, 45.88% 42.72%, -60.00% -60.00%)"}};
+const ALVO = { b: [17.6, 16.8, 3], c: [15.6, 9.6, 4.8], a: [18.6, 10.8, 2.4] };   // o contorno azul, em mm
+const LONGE = 25;                                                                 // mm fora da porta
 
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const n = (v) => Number(v.toFixed(3));
 
-function tag(x, label, hot) {
-  const w = label.length * 5.4 + 9;
-  return `<g class="ar-tag${hot ? ' is-hot' : ''}">
-    <rect x="${x - w / 2}" y="84" width="${w}" height="10" rx="1.6"/>
-    <text x="${x}" y="91.4" text-anchor="middle">${esc(label)}</text></g>`;
+// t = b | c | a · label = DEVICE | HOST · move = in | out | "" (encaixado)
+// gear = cabo de um pedal (escuro) · ping = a página está ouvindo a porta · data = dados no fio
+function cena(kind, t, { label = "", move = "", gear = false, ping = false, data = false } = {}) {
+  const p = PORTAS[t], [w, h, r] = ALVO[t];
+  const plane = `matrix(${p.x[0]} ${p.x[1]} ${n(-p.z[0])} ${n(-p.z[1])} ${p.p[0]} ${p.p[1]})`;
+  const img = (name, b, cls) => `<img class="cena-i ${cls || ""}" src="passos/${t}-${name}.webp" alt=""${b ? ` style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%"` : ""}>`;
+  const at = (d) => [n(p.p[0] + p.f[0] * d), n(p.p[1] + p.f[1] * d)];
+  const [x0, y0] = at(74), run = 34;
+  const dots = data ? `<svg class="cena-s" viewBox="0 0 100 100"><g class="cena-data" style="--gx:${n(-p.f[0] * run)}px;--gy:${n(-p.f[1] * run)}px">${[1, 2, 3].map((k) => `<circle class="d${k}" cx="${x0}" cy="${y0}" r=".95"/>`).join("")}</g></svg>` : "";
+  return `<div class="cena is-${kind}${move ? " is-" + move : ""}${gear ? " is-gear" : ""}" aria-hidden="true"><div class="cena-q" style="--fx:${n(p.f[0] * LONGE)}%;--fy:${n(p.f[1] * LONGE)}%">
+    ${img("painel")}
+    <svg class="cena-s" viewBox="0 0 100 100"><g transform="${plane}">
+      ${label ? `<rect class="cena-lbl" x="${label === "HOST" ? -12.5 : -16.5}" y="-21.6" width="${label === "HOST" ? 25 : 33}" height="8.8" rx="1.5"/><text class="cena-lbl-t" x="0" y="-14.9" text-anchor="middle">${label}</text>` : ""}
+      <rect class="cena-alvo" x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="${r}"/>
+      ${ping ? `<rect class="cena-ping" x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="${r}"/>` : ""}</g></svg>
+    ${img("sombra", null, "cena-sombra")}
+    <div class="cena-fenda" style="clip-path:${p.clip}"><div class="cena-anda">${img("metal", p.m)}</div></div>
+    <div class="cena-anda">${img("corpo", p.c)}</div>${dots}</div></div>`;
 }
 
-function portUsbB(x) {
-  return `<g class="ar-port">
-    <rect class="ar-hole" x="${x - 8}" y="${PORT_Y - 7}" width="16" height="14" rx="2"/>
-    <path class="ar-metal" d="M${x - 5} ${PORT_Y + 4} V${PORT_Y - 2} L${x - 3} ${PORT_Y - 4} H${x + 3} L${x + 5} ${PORT_Y - 2} V${PORT_Y + 4} Z"/>
-    <rect class="ar-hole" x="${x - 2.6}" y="${PORT_Y - 1.4}" width="5.2" height="3.6" rx=".6"/></g>`;
-}
-function portUsbC(x) {
-  return `<g class="ar-port">
-    <rect class="ar-hole" x="${x - 9}" y="${PORT_Y - 4.2}" width="18" height="8.4" rx="4.2"/>
-    <rect class="ar-metal" x="${x - 5.6}" y="${PORT_Y - 1}" width="11.2" height="2" rx="1"/></g>`;
-}
-
-// Plugues apontando pra baixo, já na pose ENCAIXADA; as animações os tiram
-// de lá subindo.
-function plugUsbC(x, cls) {
-  return `<g class="ar-plug ${cls || ''}">
-    <path class="ar-cable" d="M${x} -60 V40"/>
-    <rect class="ar-boot" x="${x - 8.5}" y="36" width="17" height="22" rx="5.5"/>
-    <rect class="ar-boot-hi" x="${x - 6}" y="38.5" width="3" height="16" rx="1.5"/>
-    <rect class="ar-tip" x="${x - 6.4}" y="57" width="12.8" height="9.5" rx="3"/></g>`;
-}
-function plugUsbB(x, cls) {
-  return `<g class="ar-plug ${cls || ''}">
-    <path class="ar-cable" d="M${x} -60 V36"/>
-    <rect class="ar-boot" x="${x - 10}" y="30" width="20" height="26" rx="4"/>
-    <rect class="ar-boot-hi" x="${x - 7.5}" y="33" width="3" height="19" rx="1.5"/>
-    <path class="ar-tip" d="M${x - 7} 55 H${x + 7} V64 L${x + 5} 67 H${x - 5} L${x - 7} 64 Z"/></g>`;
-}
-const plugFor = (deviceC) => (deviceC ? plugUsbC : plugUsbB);
-
-// Plugue de um APARELHO (TONEX, hub…) na porta HOST: outra cor de capa e um
-// pedalzinho na ponta do cabo, pra não confundir com o cabo do computador.
-function plugGear(x, cls) {
-  return `<g class="ar-plug is-gear ${cls || ''}">
-    <path class="ar-cable" d="M${x} 14 V40"/>
-    <rect class="ar-gear" x="${x - 17}" y="-8" width="34" height="22" rx="4"/>
-    <circle class="ar-gear-knob" cx="${x - 7}" cy="3" r="3.4"/>
-    <circle class="ar-gear-knob" cx="${x + 7}" cy="3" r="3.4"/>
-    <rect class="ar-boot" x="${x - 8.5}" y="36" width="17" height="22" rx="5.5"/>
-    <rect class="ar-tip" x="${x - 6.4}" y="57" width="12.8" height="9.5" rx="3"/></g>`;
-}
-
-// O close-up: a borda da controladora atravessando o quadro inteiro (cortada
-// dos dois lados — nada diz onde a porta fica), a porta no meio, o rótulo
-// embaixo e `inner` (plugue, dados) nas mesmas coordenadas, em x = 0.
-// `port` = 'device' (USB-C ou USB-B conforme `deviceC`) ou 'host' (sempre
-// USB-C, em todas as placas).
-function close(deviceC, cls, inner, port) {
-  const host = port === 'host';
-  const usbC = host ? true : deviceC;
-  return `<g class="ar-close${cls ? ' ' + cls : ''}">
-    <g transform="translate(${CX} ${CY}) scale(${K}) translate(0 ${-PORT_Y})">
-      <rect class="ar-top" x="-80" y="78" width="160" height="60"/>
-      <rect class="ar-face" x="-80" y="44" width="160" height="36"/>
-      <path class="ar-face-lip" d="M-80 80.5 H80"/>
-      <rect class="ar-target" x="${host ? -14 : -13}" y="${PORT_Y - 12}" width="${host ? 28 : 26}" height="24" rx="7"/>
-      ${usbC ? portUsbC(0) : portUsbB(0)}
-      ${tag(0, host ? 'HOST' : 'DEVICE', true)}
-      ${inner || ''}
-    </g></g>`;
-}
-
-// Close da TELA da controladora: acesa (os ícones do LIVE) ou apagada.
-function screen(lit, cls) {
-  return `<g class="ar-screenbox${lit ? ' is-lit' : ''}">
-    <rect class="ar-top" x="-10" y="-10" width="340" height="220"/>
-    <rect class="ar-bezel" x="58" y="26" width="204" height="138" rx="14"/>
-    <rect class="ar-screen" x="68" y="36" width="184" height="118" rx="8"/>
-    ${lit ? `<g class="ar-screen-lit${cls ? ' ' + cls : ''}">
-      <rect class="ar-screen-glow" x="68" y="36" width="184" height="118" rx="8"/>
-      <rect class="ar-tile is-a" x="80" y="48" width="48" height="40" rx="6"/>
-      <rect class="ar-tile is-b" x="136" y="48" width="48" height="40" rx="6"/>
-      <rect class="ar-tile is-c" x="192" y="48" width="48" height="40" rx="6"/>
-      <rect class="ar-tile is-d" x="80" y="102" width="48" height="40" rx="6"/>
-      <rect class="ar-tile is-e" x="136" y="102" width="48" height="40" rx="6"/>
-      <rect class="ar-tile is-f" x="192" y="102" width="48" height="40" rx="6"/></g>` : ''}
-  </g>`;
-}
-
-function arrows(x, y, dir) {
-  const d = dir === 'up' ? 'M-8 4 L0 -4 L8 4' : 'M-8 -4 L0 4 L8 -4';
-  return `<g transform="translate(${x} ${y})"><g class="ar-arrows is-${dir}">
-    <path class="ar-arrow a1" d="${d}" transform="translate(0 -10)"/>
-    <path class="ar-arrow a2" d="${d}"/>
-    <path class="ar-arrow a3" d="${d}" transform="translate(0 10)"/></g></g>`;
-}
-
-function badge(x, y, kind, cls, big) {
-  return `<g transform="translate(${x} ${y}) scale(${big ? 1.9 : 1.3})"><g class="ar-badge is-${kind} ${cls || ''}">
-    <circle r="11"/>
-    ${kind === 'ok' ? '<path d="M-5 0.5 L-1.5 4 L5.5 -3.5"/>' : '<path d="M-4 -4 L4 4 M4 -4 L-4 4"/>'}
-  </g></g>`;
-}
-
-function laptop(x, y) {
-  return `<g class="ar-laptop" transform="translate(${x} ${y})">
-    <rect x="-19" y="0" width="38" height="24" rx="3"/>
-    <rect class="ar-laptop-scr" x="-15.5" y="3.2" width="31" height="17.6" rx="1.2"/>
-    <path d="M-25 26.5 H25 L21 31 H-21 Z"/></g>`;
-}
-// Laptop + o tracejado até o cabo (para ANTES do plugue; a capa do USB-B é
-// mais larga que a do USB-C).
-function laptopLink(deviceC, dir) {
-  return laptop(70, 6) +
-    `<path class="ar-dash${dir === 'up' ? ' is-up' : ''}" d="${deviceC ? 'M98 20 H146' : 'M98 20 H126'}"/>`;
-}
-
-// Nuvem (a internet) acima do laptop, com o tracejado descendo até ele.
-function cloud(x, y) {
-  return `<g class="ar-cloud" transform="translate(${x} ${y}) scale(1.9)">
-    <path d="M-14 8 a7 7 0 0 1 2 -13.6 a9 9 0 0 1 17 -2 a7 7 0 0 1 8 9.6 a5.5 5.5 0 0 1 -2 11 H-12 a5 5 0 0 1 -2 -5 Z"/>
-    <path class="ar-cloud-arrow" d="M0 -4 V7 M-3.5 3.5 L0 7 L3.5 3.5"/></g>`;
-}
-
-function chip(x, y, s, cls) {
-  return `<g transform="translate(${x} ${y}) scale(${s || 1})"><g class="ar-chip ${cls || ''}">
-    <g class="ar-chip-halo-wrap"><circle class="ar-chip-halo" r="20"/></g>
-    <rect x="-11" y="-11" width="22" height="22" rx="3.5"/>
-    <path class="ar-chip-pins" d="M-6 -11 V-15 M0 -11 V-15 M6 -11 V-15 M-6 11 V15 M0 11 V15 M6 11 V15 M-11 -6 H-15 M-11 0 H-15 M-11 6 H-15 M11 -6 H15 M11 0 H15 M11 6 H15"/>
-    <path class="ar-chip-arrow" d="M0 -6 V4 M-4 0.5 L0 4.5 L4 0.5"/></g></g>`;
-}
-
-// Dados descendo (computador → controladora) ou subindo pelo cabo.
-function dataDots(dir) {
-  return `<g class="ar-data${dir === 'up' ? ' is-up' : ''}">
-    <circle class="d1" cx="0" cy="-40" r="2.4"/>
-    <circle class="d2" cx="0" cy="-40" r="2.4"/>
-    <circle class="d3" cx="0" cy="-40" r="2.4"/></g>`;
-}
-
-function svg(kind, body) {
-  return `<svg class="ar is-${kind}" viewBox="${VIEWBOX}" focusable="false" aria-hidden="true">${body}</svg>`;
-}
-
-// ─── os quadros ───────────────────────────────────────────────────────────
-// plug      passo 1: o cabo do computador entra na DEVICE; alterna USB-C e
-//           USB-B porque o modelo ainda não é conhecido (`deviceC` null) —
-//           com o modelo conhecido mostra só o conector certo.
-// scan      identificando: cabo encaixado, anel pulsando, dados subindo.
-// download  baixando o firmware: nuvem → laptop.
-// backup    guardando os dados: dados SUBINDO pelo cabo até o laptop.
-// boot      reiniciando em modo gravação: o chip "baixa".
-// flash     gravando: dados DESCENDO pelo cabo (o anel de % vem por fora).
-// restore   devolvendo os dados: dados descendo, selo verde.
-// reboot    a tela apaga e volta sozinha.
-// done      pronto: tela acesa com o selo.
-// fail      falhou: cabo encaixado e o selo vermelho.
-// idle      só o close-up com o cabo encaixado (controladora reconhecida).
-export function art(kind, opts = {}) {
-  const deviceC = opts.deviceC;
-  const plug = plugFor(deviceC !== false);
+// plug      o cabo do computador entra na DEVICE
+// pc        a outra ponta entra no computador
+// idle      o cabo no lugar
+// scan      a página lê a controladora pelo cabo
+// flash     dados indo pelo cabo
+// ── USB HOST ──
+// oneCable  o cabo do computador SAI da porta HOST ("deixe um cabo só")
+// gearOut   o cabo do pedal ou do hub SAI da HOST
+// hostPlug  o cabo do computador ENTRA na HOST
+// hostIdle · hostFlash   os de cima, na porta HOST
+// Da controladora encontrada até o fim o quadro é das novidades: os desenhos de
+// gravação só aparecem se a lista delas não carregar.
+export function art(kind, { deviceC = null } = {}) {
+  const dev = (o) => (deviceC === null ? cena(kind, "a", o) : cena(kind, deviceC ? "c" : "b", { label: "DEVICE", ...o }));
+  const host = (o) => cena(kind, "c", { label: "HOST", ...o });
   switch (kind) {
-    case 'plug': {
-      if (deviceC === true || deviceC === false) {
-        return svg(kind,
-          close(deviceC, '', plug(0, 'anim-in')) + laptopLink(deviceC) + arrows(ARROW_X, 46, 'down'));
-      }
-      const lbl = (t1, t2) => `<g class="ar-lbl"><rect x="216" y="10" width="96" height="30" rx="7"/>
-        <text x="264" y="23" text-anchor="middle" class="l1">${t1}</text><text x="264" y="34" text-anchor="middle" class="l2">${t2}</text></g>`;
-      return svg(kind,
-        `<g class="seq-a">${close(true, '', plugUsbC(0, 'anim-in')) + laptopLink(true) + lbl('USB-C', 'BFMiDi 1 · 2 · 3')}</g>` +
-        `<g class="seq-b">${close(false, '', plugUsbB(0, 'anim-in anim-late')) + laptopLink(false) + lbl('USB-B', 'BFMiDi S3')}</g>` +
-        arrows(ARROW_X, 46, 'down'));
-    }
-    case 'idle':
-      return svg(kind, close(deviceC !== false, '', plug(0, '')) + laptopLink(deviceC !== false));
-    case 'scan':
-      return svg(kind,
-        close(deviceC !== false, '', plug(0, '') + dataDots('up') +
-          `<g class="ar-stay-wrap"><circle class="ar-stay" cx="0" cy="${PORT_Y}" r="19"/></g>`) +
-        laptopLink(deviceC !== false, 'up'));
-    case 'download':
-      // A internet e o computador: a controladora não participa deste passo.
-      return svg(kind,
-        cloud(160, 42) + `<path class="ar-dash is-down" d="M160 54 V92"/>` +
-        `<g class="ar-cloud-dots"><circle class="c1" cx="160" cy="56" r="2.6"/><circle class="c2" cx="160" cy="56" r="2.6"/><circle class="c3" cx="160" cy="56" r="2.6"/></g>` +
-        `<g transform="translate(160 96) scale(2.3)">${laptop(0, 0)}</g>` +
-        `<g class="ar-dl-bar"><rect class="ar-dl-track" x="124" y="176" width="72" height="5" rx="2.5"/><rect class="ar-dl-fill" x="124" y="176" width="72" height="5" rx="2.5"/></g>`);
-    case 'backup':
-      return svg(kind,
-        close(deviceC !== false, '', plug(0, '') + dataDots('up')) +
-        laptopLink(deviceC !== false, 'up') + badge(CX + 86, 150, 'ok', 'anim-badge'));
-    case 'boot':
-      return svg(kind,
-        `<rect class="ar-top" x="-10" y="-10" width="340" height="220"/>` + chip(CX, 96, 2.4, 'anim-pulse'));
-    case 'flash':
-      return svg(kind,
-        close(deviceC !== false, '', plug(0, '') + dataDots('down')) +
-        laptopLink(deviceC !== false) + chip(262, 150, 1.15, 'anim-pulse is-inside'));
-    case 'restore':
-      return svg(kind,
-        close(deviceC !== false, '', plug(0, '') + dataDots('down')) +
-        laptopLink(deviceC !== false) + badge(CX + 86, 150, 'ok', 'anim-badge'));
-    case 'reboot':
-      return svg(kind, screen(true, 'anim-reboot'));
-    case 'done':
-      return svg(kind, screen(true, '') + badge(CX, 95, 'ok', '', true));
-    case 'fail':
-      return svg(kind, close(deviceC !== false, '', plug(0, '')) + badge(CX + 70, 130, 'err', '', true));
-    // ── USB HOST (o segundo cabo) ──
-    // hostPlug   o pedal/hub SAI da porta HOST e o cabo do computador ENTRA
-    //            (sequência no mesmo quadro); o cabo da DEVICE não aparece de
-    //            propósito — ele fica onde está.
-    // hostWait   cabo do computador na HOST, anel pulsando (procurando a porta).
-    // hostFlash  gravando o host: dados descendo pelo cabo da HOST, chip aceso.
-    // hostDone   chip do host com o selo verde.
-    // hostFail   cabo na HOST e o selo vermelho.
-    case 'hostPlug':
-      return svg(kind,
-        close(true, '', plugGear(0, 'anim-out-first') + plugUsbC(0, 'anim-swap-in'), 'host') +
-        laptopLink(true) + arrows(ARROW_X, 46, 'down'));
-    case 'hostWait':
-      return svg(kind,
-        close(true, '', plugUsbC(0, '') +
-          `<g class="ar-stay-wrap"><circle class="ar-stay" cx="0" cy="${PORT_Y}" r="19"/></g>`, 'host') +
-        laptopLink(true));
-    case 'hostFlash':
-      return svg(kind,
-        close(true, '', plugUsbC(0, '') + dataDots('down'), 'host') +
-        laptopLink(true) + chip(262, 150, 1.15, 'anim-pulse is-inside'));
-    case 'hostDone':
-      return svg(kind,
-        `<rect class="ar-top" x="-10" y="-10" width="340" height="220"/>` + chip(CX, 96, 2.4, '') +
-        badge(CX + 54, 60, 'ok', '', true));
-    case 'hostFail':
-      return svg(kind, close(true, '', plugUsbC(0, ''), 'host') + badge(CX + 70, 130, 'err', '', true));
-    default:
-      return svg('idle', close(true, '', plugUsbC(0, '')));
+    case "plug": return cena(kind, deviceC ? "c" : "b", { label: "DEVICE", move: "in" });
+    case "pc": return cena(kind, "a", { move: "in" });
+    case "scan": return dev({ ping: true, data: true });
+    case "flash": return dev({ data: true });
+    case "oneCable": return host({ move: "out" });
+    case "gearOut": return host({ move: "out", gear: true });
+    case "hostPlug": return host({ move: "in" });
+    case "hostIdle": return host();
+    case "hostFlash": return host({ data: true });
+    default: return dev();
   }
+}
+
+// As imagens entram no cache enquanto a pessoa lê: a troca de passo não espera.
+export function preload() {
+  for (const t of ["b", "c", "a"]) for (const k of ["painel", "sombra", "metal", "corpo"]) new Image().src = `passos/${t}-${k}.webp`;
 }

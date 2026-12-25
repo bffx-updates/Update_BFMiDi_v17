@@ -17,7 +17,19 @@
         "O QUE SAI AO PISAR: no computador, a tela do preset lista tudo o que a controladora manda ao chamá-lo.",
         "TELA MINIMALISTA: aba EXTRAS, com aviso grande ao pisar, valores na barra, BPM e próxima parte do setlist.",
         "M-VAVE TANK-G: entra no modo amigável e ganha editor de preset. É a primeira versão deste editor. Precisa do USB HOST 4.16."
-      ]
+      ],
+      "pics": {
+        "VISUAL NOVO": "news/17.0/visual.webp",
+        "ABERTURA NOVA": "news/17.0/abertura.webp",
+        "SETLIST": "news/17.0/setlist.webp",
+        "CONEXÃO": "news/17.0/conexao.webp",
+        "DOIS APARELHOS": "news/17.0/aparelhos.webp",
+        "WI-FI": "news/17.0/wifi.webp",
+        "FOOTSWITCHES": "news/17.0/footswitches.webp",
+        "O QUE SAI AO PISAR": "news/17.0/pisar.webp",
+        "TELA MINIMALISTA": "news/17.0/minimalista.webp",
+        "M-VAVE TANK-G": "news/17.0/tankg.webp"
+      }
     },
     {
       "version": "16.11",
