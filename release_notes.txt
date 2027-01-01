@@ -1,0 +1,11 @@
+v17.4 — BFX MiniLoop sem fio e footswitches pelo MIDI
+• FOOTSWITCHES PELO MIDI: o computador, ou um aparelho na porta USB HOST, agora
+  aciona os footswitches do LIVE. CC 102 a 107 pisam, CC 108 a 113 ligam e desligam.
+• IN E OUT: em CONFIGURAÇÕES, HARDWARE, as opções de MIDI agora ficam separadas em IN,
+  o que entra e comanda a controladora, e OUT, o que sai dela.
+• BFX MINILOOP: entrou no Modo Amigável, com 16 combinações de loops prontas,
+  escolhidas pelo nome. Precisa do MiniLoop 1.5.0.
+• ATÉ 3 MINILOOPS: a controladora liga até três por Bluetooth, sem cabo. Veja quais
+  estão conectados em HOST, APARELHOS.
+• USB HOST 4.19: ao gravar ou reiniciar a controladora S3, os pedais ligados a ela não
+  recebem mais comandos falsos. Atualize também o USB Host.

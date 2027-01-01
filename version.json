@@ -1,0 +1,146 @@
+{
+  "version": "17.4",
+  "generated": "2027-01-01T19:53:04.555Z",
+  "fw": {
+    "s3": {
+      "version": "17.4",
+      "file": "bin_S3/firmware.bin",
+      "size": 2393424,
+      "sha256": "8ede8fe491bad3c14cfe09e87b928cd5fa0d311a8f8c638dcb91911ad7380664",
+      "built": "2027-01-01T19:23:20.432Z",
+      "flash": [
+        {
+          "file": "bin_S3/bootloader.bin",
+          "address": 0,
+          "size": 20224,
+          "sha256": "d3236f92c05e262ed3c47cead0dd66deb6fab08d5a23ad4ec3f0a7a45b530fca"
+        },
+        {
+          "file": "bin_S3/partitions.bin",
+          "address": 32768,
+          "size": 3072,
+          "sha256": "121d99567600bfb4e6b0f57f779838a4d77f2357a7ece5fd0288b04f2b9501ab"
+        },
+        {
+          "file": "bin_S3/firmware.bin",
+          "address": 65536,
+          "size": 2393424,
+          "sha256": "8ede8fe491bad3c14cfe09e87b928cd5fa0d311a8f8c638dcb91911ad7380664"
+        },
+        {
+          "file": "bin_S3/otadata.bin",
+          "address": 7405568,
+          "size": 8192,
+          "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+        },
+        {
+          "file": "bin_S3/littlefs.bin",
+          "address": 7471104,
+          "size": 5242880,
+          "sha256": "4e56f046bd6155c0f0cacdf95cdc80eccf774f600e3a4ebc4e661aa2585961a3"
+        }
+      ],
+      "notes": "v17.4 — BFX MiniLoop sem fio e footswitches pelo MIDI\n• FOOTSWITCHES PELO MIDI: o computador, ou um aparelho na porta USB HOST, agora\n  aciona os footswitches do LIVE. CC 102 a 107 pisam, CC 108 a 113 ligam e desligam.\n• IN E OUT: em CONFIGURAÇÕES, HARDWARE, as opções de MIDI agora ficam separadas em IN,\n  o que entra e comanda a controladora, e OUT, o que sai dela.\n• BFX MINILOOP: entrou no Modo Amigável, com 16 combinações de loops prontas,\n  escolhidas pelo nome. Precisa do MiniLoop 1.5.0.\n• ATÉ 3 MINILOOPS: a controladora liga até três por Bluetooth, sem cabo. Veja quais\n  estão conectados em HOST, APARELHOS.\n• USB HOST 4.19: ao gravar ou reiniciar a controladora S3, os pedais ligados a ela não\n  recebem mais comandos falsos. Atualize também o USB Host."
+    },
+    "s2": {
+      "version": "17.4",
+      "file": "bin_S2/firmware.bin",
+      "size": 2347200,
+      "sha256": "9bab30fe054dbd4de97eb15f1253c10beb007fa8b5803d2e984eb575fc1b3552",
+      "built": "2027-01-01T19:23:20.124Z",
+      "flash": [
+        {
+          "file": "bin_S2/bootloader.bin",
+          "address": 4096,
+          "size": 21152,
+          "sha256": "e305f5f341fe0b8b88f92fd8c724b7109235cff0b73cf5e13448164691728027"
+        },
+        {
+          "file": "bin_S2/partitions.bin",
+          "address": 32768,
+          "size": 3072,
+          "sha256": "d9a882d96e959148c5f5132b954ed72d634be081dcac3a59e687f9cc4727d93b"
+        },
+        {
+          "file": "bin_S2/firmware.bin",
+          "address": 65536,
+          "size": 2347200,
+          "sha256": "9bab30fe054dbd4de97eb15f1253c10beb007fa8b5803d2e984eb575fc1b3552"
+        },
+        {
+          "file": "bin_S2/littlefs.bin",
+          "address": 2621440,
+          "size": 1572864,
+          "sha256": "4bc9e10c99df2af984ff65bece8020e68d58db474db4ae9147285ad3c9303a76"
+        }
+      ],
+      "notes": "v17.4 — BFX MiniLoop sem fio e footswitches pelo MIDI\n• FOOTSWITCHES PELO MIDI: o computador, ou um aparelho na porta USB HOST, agora\n  aciona os footswitches do LIVE. CC 102 a 107 pisam, CC 108 a 113 ligam e desligam.\n• IN E OUT: em CONFIGURAÇÕES, HARDWARE, as opções de MIDI agora ficam separadas em IN,\n  o que entra e comanda a controladora, e OUT, o que sai dela.\n• BFX MINILOOP: entrou no Modo Amigável, com 16 combinações de loops prontas,\n  escolhidas pelo nome. Precisa do MiniLoop 1.5.0.\n• ATÉ 3 MINILOOPS: a controladora liga até três por Bluetooth, sem cabo. Veja quais\n  estão conectados em HOST, APARELHOS.\n• USB HOST 4.19: ao gravar ou reiniciar a controladora S3, os pedais ligados a ela não\n  recebem mais comandos falsos. Atualize também o USB Host."
+    }
+  },
+  "webapp": {
+    "version": "17.4",
+    "build": "17.4+78b8e4a60f33",
+    "files": [
+      {
+        "path": "/app.css.gz",
+        "url": "data/app.css.gz",
+        "size": 142925,
+        "sha256": "b660310d55808d9aaae49fd53c8ffb9f6386d8c096be36d4cdde99a200507d44"
+      },
+      {
+        "path": "/app.js.gz",
+        "url": "data/app.js.gz",
+        "size": 469699,
+        "sha256": "64e193772359af628ecb9f9eacb9d2fd26515dda5947d3e2cd4b29ffbfa8cdbd"
+      },
+      {
+        "path": "/icons/app-192.png",
+        "url": "data/icons/app-192.png",
+        "size": 12003,
+        "sha256": "f1c302a35451a1e37f23d06175c9ed3c741d3b69c5db3854bf1b8446171edd48"
+      },
+      {
+        "path": "/icons/app-64.png",
+        "url": "data/icons/app-64.png",
+        "size": 3752,
+        "sha256": "d0bba521dda643a29c0f04600182d1418257b30e8c7e7c8558a2a63e78121c7e"
+      },
+      {
+        "path": "/icons/sw-modes/sw-mode-banner.jpg",
+        "url": "data/icons/sw-modes/sw-mode-banner.jpg",
+        "size": 32280,
+        "sha256": "0a9fa9974f6271f139237f9cfcd726475dd68bec67614d4bd5c7a52db2734f24"
+      },
+      {
+        "path": "/icons/sw-sheet.png",
+        "url": "data/icons/sw-sheet.png",
+        "size": 87202,
+        "sha256": "9c378a71be791804bac6b5ac5f9d2df2ebf495ea066095f50f440180cea9b1ac"
+      },
+      {
+        "path": "/index.html",
+        "url": "data/index.html",
+        "size": 1953,
+        "sha256": "44d0732dcd0dce3eab0d5282a1068b5da4bf46c8d51cb8a6dca72e05c4f495fb"
+      },
+      {
+        "path": "/manifest.webmanifest",
+        "url": "data/manifest.webmanifest",
+        "size": 577,
+        "sha256": "252ca6695525717eb0b9e471c33be2f9acd3b65297a4a88f9c997cbe4b1aa233"
+      },
+      {
+        "path": "/sw.js",
+        "url": "data/sw.js",
+        "size": 3557,
+        "sha256": "263041f6492245c9f9822a3e8219e970e7c60f0f0e13325dbc2cbb00ac5bb206"
+      },
+      {
+        "path": "/webapp_version.txt",
+        "url": "data/webapp_version.txt",
+        "size": 17,
+        "sha256": "0150ca465b1791389de79a7c9ba3f96f8b790f5909a874224261f890c27642cc"
+      }
+    ]
+  }
+}
